@@ -1,0 +1,105 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-display: 'Orbitron', sans-serif;
+  --font-ui: 'Rajdhani', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --color-background: hsl(260 50% 5%); /* Deepest Void */
+  --color-foreground: hsl(210 20% 98%); /* Holographic White */
+  
+  --color-card: hsl(260 50% 8% / 0.6);
+  --color-card-foreground: hsl(210 20% 98%);
+  
+  --color-popover: hsl(260 50% 8% / 0.9);
+  --color-popover-foreground: hsl(210 20% 98%);
+  
+  --color-primary: hsl(270 100% 60%); /* Electric Purple */
+  --color-primary-foreground: hsl(210 20% 98%);
+  
+  --color-secondary: hsl(190 100% 50%); /* Neon Cyan */
+  --color-secondary-foreground: hsl(260 50% 5%);
+  
+  --color-muted: hsl(260 30% 20%);
+  --color-muted-foreground: hsl(260 20% 70%);
+  
+  --color-accent: hsl(320 100% 60%); /* Magenta */
+  --color-accent-foreground: hsl(210 20% 98%);
+  
+  --color-destructive: hsl(0 100% 60%);
+  --color-destructive-foreground: hsl(210 20% 98%);
+  
+  --color-border: hsl(260 30% 20%);
+  --color-input: hsl(260 30% 20%);
+  --color-ring: hsl(270 100% 60%);
+
+  --color-success: hsl(150 100% 50%);
+  --color-warning: hsl(40 100% 50%);
+
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply font-ui antialiased bg-background text-foreground overflow-hidden;
+    background-image: 
+      radial-gradient(circle at 50% 0%, hsl(270 100% 60% / 0.15) 0%, transparent 50%),
+      radial-gradient(circle at 0% 50%, hsl(190 100% 50% / 0.1) 0%, transparent 40%),
+      radial-gradient(circle at 100% 50%, hsl(320 100% 60% / 0.1) 0%, transparent 40%);
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-card backdrop-blur-md border border-white/10 shadow-lg;
+  }
+  
+  .neon-text {
+    text-shadow: 0 0 10px currentColor;
+  }
+  
+  .neon-border {
+    box-shadow: 0 0 10px -2px currentColor;
+  }
+
+  .scanline {
+    background: linear-gradient(
+      to bottom,
+      transparent 50%,
+      rgba(0, 0, 0, 0.2) 51%
+    );
+    background-size: 100% 4px;
+  }
+  
+  .holographic-grid {
+    background-size: 40px 40px;
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+  }
+}
+
+/* Scrollbar styling for the 'Discord' vibe */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(260 30% 30%);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(270 100% 60%);
+}
